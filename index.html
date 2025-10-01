@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Brainy Fun - Kids Quiz</title>
+  <style>
+    body {
+      font-family: Comic Sans MS, sans-serif;
+      background: #f0f8ff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #ffcc00;
+      padding: 20px;
+      font-size: 2em;
+      color: #333;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .question-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .question {
+      font-size: 1.5em;
+      margin-bottom: 20px;
+    }
+
+    .options button {
+      display: block;
+      width: 80%;
+      margin: 10px auto;
+      padding: 15px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 8px;
+      background-color: #87ceeb;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .options button:hover {
+      background-color: #4682b4;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.3em;
+      color: green;
+    }
+
+    #start-btn {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      background-color: #32cd32;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #start-btn:hover {
+      background-color: #228b22;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>🧠 Brainy Fun! - Learn and Play 🎮</header>
+
+  <div class="container">
+    <div id="welcome-screen">
+      <p>Welcome to Brainy Fun! Are you ready to play and learn?</p>
+      <button id="start-btn">Start Game</button>
+    </div>
+
+    <div id="quiz-section" style="display: none;">
+      <div class="question-box">
+        <div class="question" id="question">Question will go here</div>
+        <div class="options" id="options">
+          <!-- Buttons added via JavaScript -->
+        </div>
+        <div class="result" id="result"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById("start-btn");
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const quizSection = document.getElementById("quiz-section");
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const resultEl = document.getElementById("result");
+
+    const quizData = [
+      {
+        question: "Which shape has 3 sides?",
+        options: ["Circle", "Triangle", "Square", "Rectangle"],
+        answer: "Triangle"
+      }
+      // Add more questions here
+    ];
+
+    let currentQuestion = 0;
+
+    startBtn.addEventListener("click", () => {
+      welcomeScreen.style.display = "none";
+      quizSection.style.display = "block";
+      loadQuestion();
+    });
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = "";
+
+      q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(option);
+        optionsEl.appendChild(btn);
+      });
+
+      resultEl.textContent = "";
+    }
+
+    function checkAnswer(selected) {
+      const correct = quizData[currentQuestion].answer;
+      if (selected === correct) {
+        resultEl.textContent = "✅ Correct! Great job!";
+        resultEl.style.color = "green";
+      } else {
+        resultEl.textContent = "❌ Oops! Try again.";
+        resultEl.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>
